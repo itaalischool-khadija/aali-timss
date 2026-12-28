@@ -655,6 +655,24 @@
               <tbody id="admin-summary-body"></tbody>
             </table>
           </div>
+<h4 style="margin:24px 0 10px;">🗑️ سجل جميع المحاولات (مع إمكانية الحذف)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الوقت</th>
+                  <th>اسم الطالب</th>
+                  <th>الصف</th>
+                  <th>المادة</th>
+                  <th>المستوى</th>
+                  <th>الدرجة</th>
+                  <th>النسبة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="admin-attempts-body"></tbody>
+            </table>
+          </div>
         </div>
 
       </div>
@@ -707,6 +725,7 @@
             renderAdminStudents();
             renderAdminQuestions();
             renderAdminSummary();
+renderAdminAttempts();
           }
         } else {
           showToast('خطأ في قراءة البيانات: ' + data.message, true);
@@ -991,6 +1010,7 @@
         renderAdminStudents();
         renderAdminQuestions();
         renderAdminSummary();
+renderAdminAttempts();
         showToast('أهلاً أ. خديجة! تم تسجيل الدخول');
       } else {
         showToast(res.message || 'كلمة المرور غير صحيحة', true);
@@ -1009,7 +1029,7 @@
         document.getElementById('admin-tab-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
       });
-      if (tab === 'results') renderAdminSummary();
+      if (tab === 'results') renderAdminSummary();renderAdminAttempts();
     }
 
     function renderAdminStudents() {
@@ -1139,6 +1159,42 @@
         tbody.innerHTML = '<tr><td colspan="9">لا توجد بيانات طلاب بعد.</td></tr>';
         return;
       }
+function renderAdminAttempts() {
+      const tbody = document.getElementById('admin-attempts-body');
+      if (!tbody) return;
+      if (!db.results.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);">لا توجد محاولات مسجلة بعد.</td></tr>';
+        return;
+      }
+      const rows = [...db.results].reverse();
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td style="font-size:12px; color:var(--muted);">${escapeHtml(r.timestamp || '-')}</td>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td>${escapeHtml(r.class)}</td>
+          <td>${r.subject === 'science' ? '🔬 علوم' : '🧮 رياضيات'}</td>
+          <td>المستوى ${r.level}</td>
+          <td>${r.score} / ${r.total}</td>
+          <td><span class="level-badge ${r.percent >= 80 ? 'badge-pass' : 'badge-open'}">${r.percent}%</span></td>
+          <td>
+            <button class="btn btn-danger" onclick="deleteResult(${Number(r._row)})">حذف</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    async function deleteResult(row) {
+      if (!row || row <= 1) {
+        return showToast('يرجى الضغط على زر تحديث أولاً ثم إعادة المحاولة', true);
+      }
+      if (!confirm('هل تريدين حذف هذه النتيجة نهائياً من Google Sheets؟')) return;
+      const res = await postAPI({ action: 'deleteResult', password: adminPassword, row });
+      if (res.status === 'ok') {
+        showToast('تم حذف النتيجة بنجاح');
+        await loadAllData();
+      } else {
+        showToast(res.message || 'تعذر حذف النتيجة', true);
+      }
+    }
       tbody.innerHTML = rows.map(r => `
         <tr>
           <td><strong>${escapeHtml(r['اسم الطالب'])}</strong></td>
