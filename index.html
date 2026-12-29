@@ -36,7 +36,6 @@
       flex-direction: column;
     }
 
-    /* الشريط العلوي - هيدر المدرسة الرسمي */
     .school-header {
       background: #ffffff;
       border-bottom: 4px solid var(--gold);
@@ -52,7 +51,6 @@
       margin: 0 auto;
     }
 
-    /* البانر التحفيزي */
     .hero {
       background: linear-gradient(135deg, #0b2c54 0%, #164e8f 60%, #0d9488 100%);
       color: #fff;
@@ -83,7 +81,6 @@
     .hero h1 { margin: 0; font-size: 28px; font-weight: 900; }
     .hero p { margin: 8px auto 0; max-width: 650px; font-size: 15px; opacity: 0.94; line-height: 1.7; }
 
-    /* شريط التنقل */
     .nav-bar {
       max-width: 1040px;
       margin: -18px auto 18px;
@@ -110,7 +107,6 @@
     .nav-btn:hover { transform: translateY(-2px); border-color: var(--primary-light); }
     .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* الحاوية الرئيسية */
     .container {
       max-width: 1040px;
       width: 100%;
@@ -137,7 +133,6 @@
       gap: 8px;
     }
 
-    /* النماذج والأزرار */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 
@@ -178,7 +173,6 @@
     .btn-danger { background: var(--danger); color: #fff; padding: 6px 12px; font-size: 13px; border-radius: 8px; }
     .btn-outline { background: #fff; border: 2px solid var(--primary); color: var(--primary); }
 
-    /* بطاقات المواد */
     .subject-card {
       border-radius: var(--radius);
       padding: 26px 20px;
@@ -196,7 +190,6 @@
     .subject-card h3 { margin: 0; font-size: 24px; font-weight: 900; }
     .subject-card p { margin: 6px 0 0; opacity: 0.92; font-size: 14px; }
 
-    /* بطاقات المستويات */
     .level-card {
       background: #f8fafc;
       border: 2px solid var(--border);
@@ -222,7 +215,6 @@
     .badge-open { background: #dbeafe; color: #1e40af; }
     .badge-lock { background: #e2e8f0; color: #475569; }
 
-    /* شاشة الاختبار */
     .quiz-progress {
       height: 10px;
       background: #e2e8f0;
@@ -270,530 +262,3 @@
     .option-btn.selected { border-color: var(--primary); background: #dbeafe; color: var(--primary); }
     .opt-letter {
       width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-    .option-btn.selected .opt-letter { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* الجداول ولوحة الصدارة */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: center; }
-    th { background: #f8fafc; color: var(--primary); font-weight: 800; white-space: nowrap; }
-    tr:hover td { background: #f8fafc; }
-
-    .rank-1 { font-size: 18px; }
-    .student-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #eff6ff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
-
-    /* التبويبات داخل لوحة التحكم */
-    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
-    .admin-tab {
-      background: #f1f5f9;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .admin-tab.active { background: var(--primary); color: #fff; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      z-index: 999;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      display: none;
-    }
-    .hidden { display: none !important; }
-
-    .loading-box { text-align: center; padding: 30px; color: var(--muted); font-weight: 700; }
-
-    /* التذييل */
-    footer {
-      background: #0b2c54;
-      color: #e2e8f0;
-      text-align: center;
-      padding: 18px 14px;
-      font-size: 14px;
-      line-height: 1.9;
-      border-top: 4px solid var(--gold);
-      margin-top: auto;
-    }
-    footer strong { color: #ffe082; }
-  </style>
-</head>
-<body>
-
-  <!-- هوية المدرسة -->
-  <header class="school-header">
-    <img src="header.jpg" alt="مملكة البحرين - وزارة التربية والتعليم - مدرسة عالي الابتدائية للبنين" class="school-banner-img" />
-  </header>
-
-  <!-- الثيم التحفيزي TIMSS -->
-  <section class="hero">
-    <div class="hero-badge">🌟 التحدي الدولي للعلوم والرياضيات • TIMSS</div>
-    <h1>رحلة التميز الدولي</h1>
-    <p>يا بطل، انطلق في رحلة <strong>العلوم</strong> و<strong>الرياضيات</strong> عبر 3 مستويات مشوّقة! حقق <strong>80% فأكثر</strong> لفتح المستوى التالي وحجز مكانك في <strong>لوحة الصدارة</strong> 🏆</p>
-  </section>
-
-  <!-- أزرار التنقل -->
-  <nav class="nav-bar">
-    <button class="nav-btn active" id="nav-student" onclick="showView('student')">🚀 رحلة الطالب</button>
-    <button class="nav-btn" id="nav-leaderboard" onclick="showView('leaderboard')">🏆 لوحة الصدارة</button>
-    <button class="nav-btn" id="nav-admin" onclick="showView('admin')">⚙️ لوحة التحكم</button>
-  </nav>
-
-  <main class="container">
-    <div id="loading" class="card loading-box">⏳ جاري تحميل بيانات المدرسة من Google Sheets...</div>
-
-    <!-- ======================= واجهة الطالب ======================= -->
-    <section id="view-student" class="hidden">
-
-      <!-- خطوة 1: اختيار الفرقة والاسم -->
-      <div id="step-login" class="card">
-        <h2 class="card-title">👋 ابدأ رحلتك يا بطل</h2>
-        <div class="grid-2">
-          <div>
-            <label for="select-class">اختر الفرقة (الصف)</label>
-            <select id="select-class" onchange="onClassChange()">
-              <option value="">-- اختر الفرقة --</option>
-            </select>
-          </div>
-          <div>
-            <label for="select-name">اختر اسمك</label>
-            <select id="select-name" disabled>
-              <option value="">-- اختر الفرقة أولاً --</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-top: 16px; text-align: center;">
-          <button class="btn btn-primary" onclick="enterJourney()">ابدأ التحدي ⬅️</button>
-        </div>
-      </div>
-
-      <!-- خطوة 2: اختيار المادة -->
-      <div id="step-subjects" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span class="student-chip" id="current-student-chip"></span>
-          <button class="btn btn-outline" style="padding:6px 14px; font-size:13px;" onclick="logoutStudent()">تغيير الطالب</button>
-        </div>
-        <h2 class="card-title">🎯 اختر مسار التحدي</h2>
-        <div class="grid-2">
-          <div class="subject-card subject-science" onclick="openSubject('science')">
-            <div class="subject-icon">🔬</div>
-            <h3>العلوم</h3>
-            <p>استكشف، حلّل، وتألق في أسئلة العلوم</p>
-          </div>
-          <div class="subject-card subject-math" onclick="openSubject('math')">
-            <div class="subject-icon">🧮</div>
-            <h3>الرياضيات</h3>
-            <p>فكّر، احسب، واجمع نجوم التميز</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- خطوة 3: اختيار المستوى -->
-      <div id="step-levels" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 class="card-title" style="margin:0;" id="levels-title">المستويات</h2>
-          <button class="btn btn-outline" style="padding:6px 14px; font-size:13px;" onclick="backToSubjects()">⬅️ العودة للمواد</button>
-        </div>
-        <p style="color:var(--muted); margin-top:0;">يتطلب فتح المستوى التالي اجتياز المستوى السابق بنسبة <strong>80% فأكثر</strong>.</p>
-        <div class="grid-3" id="levels-container"></div>
-      </div>
-
-      <!-- خطوة 4: شاشة الأسئلة -->
-      <div id="step-quiz" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong id="quiz-header" style="color:var(--primary); font-size:16px;"></strong>
-          <span id="quiz-counter" style="font-weight:800; color:var(--muted);"></span>
-        </div>
-        <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-progress-bar"></div></div>
-        <div id="quiz-body"></div>
-        <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px;">
-          <button class="btn btn-outline" id="btn-prev-q" onclick="prevQuestion()">السابق</button>
-          <button class="btn btn-primary" id="btn-next-q" onclick="nextQuestion()">التالي</button>
-          <button class="btn btn-success hidden" id="btn-submit-q" onclick="submitQuiz()">إرسال الإجابات ✅</button>
-        </div>
-      </div>
-
-      <!-- خطوة 5: النتيجة -->
-      <div id="step-result" class="card hidden" style="text-align:center;">
-        <div id="result-emoji" style="font-size:64px;"></div>
-        <h2 id="result-title" style="margin:8px 0; color:var(--primary);"></h2>
-        <p id="result-score" style="font-size:20px; font-weight:900; margin:6px 0;"></p>
-        <p id="result-msg" style="color:var(--muted); margin-bottom:20px;"></p>
-        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="backToLevels()">العودة للمستويات</button>
-          <button class="btn btn-gold" onclick="showView('leaderboard')">عرض لوحة الصدارة 🏆</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= لوحة الصدارة ======================= -->
-    <section id="view-leaderboard" class="hidden">
-      <div class="card">
-        <h2 class="card-title">🏆 لوحة صدارة أبطال TIMSS</h2>
-        <div class="grid-2" style="margin-bottom:16px;">
-          <div>
-            <label>المادة</label>
-            <select id="lb-subject" onchange="renderLeaderboard()">
-              <option value="science">🔬 العلوم</option>
-              <option value="math">🧮 الرياضيات</option>
-            </select>
-          </div>
-          <div>
-            <label>المستوى</label>
-            <select id="lb-level" onchange="renderLeaderboard()">
-              <option value="1">المستوى الأول</option>
-              <option value="2">المستوى الثاني</option>
-              <option value="3">المستوى الثالث</option>
-            </select>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>المركز</th>
-                <th>اسم الطالب</th>
-                <th>الفرقة</th>
-                <th>أعلى درجة</th>
-                <th>النسبة</th>
-              </tr>
-            </thead>
-            <tbody id="lb-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= لوحة التحكم ======================= -->
-    <section id="view-admin" class="hidden">
-      <!-- تسجيل دخول المعلمة -->
-      <div id="admin-login-box" class="card" style="max-width:460px; margin:0 auto; text-align:center;">
-        <h2 class="card-title" style="justify-content:center;">🔐 دخول لوحة التحكم</h2>
-        <label for="admin-pass" style="text-align:right;">كلمة المرور</label>
-        <input type="password" id="admin-pass" placeholder="أدخلي كلمة المرور" autocomplete="off" />
-        <button class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="adminLogin()">دخول</button>
-      </div>
-
-      <!-- محتوى لوحة التحكم -->
-      <div id="admin-panel" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 class="card-title" style="margin:0;">⚙️ لوحة تحكم المعلمة</h2>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-outline" style="padding:6px 12px; font-size:13px;" onclick="loadAllData()">🔄 تحديث</button>
-            <button class="btn btn-danger" onclick="adminLogout()">خروج</button>
-          </div>
-        </div>
-
-        <div class="admin-tabs">
-          <button class="admin-tab active" id="tab-btn-students" onclick="switchAdminTab('students')">👥 الطلاب</button>
-          <button class="admin-tab" id="tab-btn-questions" onclick="switchAdminTab('questions')">❓ الأسئلة</button>
-          <button class="admin-tab" id="tab-btn-results" onclick="switchAdminTab('results')">📊 النتائج وتصدير Excel</button>
-        </div>
-
-        <!-- تبويب الطلاب -->
-        <div id="admin-tab-students">
-          <div class="grid-2" style="margin-bottom:18px;">
-            <div style="background:#f8fafc; padding:16px; border-radius:14px; border:1px solid var(--border);">
-              <h4 style="margin:0 0 10px;">➕ إضافة طالب واحد</h4>
-              <label>الفرقة</label>
-              <input type="text" id="st-class" placeholder="مثال: الخامس 1" />
-              <label style="margin-top:8px;">اسم الطالب</label>
-              <input type="text" id="st-name" placeholder="الاسم الثلاثي" />
-              <button class="btn btn-primary" style="margin-top:10px; width:100%;" onclick="addStudent()">حفظ الطالب</button>
-            </div>
-            <div style="background:#f8fafc; padding:16px; border-radius:14px; border:1px solid var(--border);">
-              <h4 style="margin:0 0 10px;">📋 إضافة دفعة طلاب دفعة واحدة</h4>
-              <label>الفرقة</label>
-              <input type="text" id="bulk-class" placeholder="مثال: الخامس 1" />
-              <label style="margin-top:8px;">أسماء الطلاب (كل اسم في سطر)</label>
-              <textarea id="bulk-names" rows="4" placeholder="أحمد علي محمد&#10;حسين جعفر حسن&#10;يوسف خالد جاسم"></textarea>
-              <button class="btn btn-success" style="margin-top:10px; width:100%;" onclick="addStudentsBulk()">إضافة القائمة</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>#</th><th>الفرقة</th><th>اسم الطالب</th><th>إجراء</th></tr>
-              </thead>
-              <tbody id="admin-students-body"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- تبويب الأسئلة -->
-        <div id="admin-tab-questions" class="hidden">
-          <div style="background:#f8fafc; padding:16px; border-radius:14px; border:1px solid var(--border); margin-bottom:18px;">
-            <h4 style="margin:0 0 12px;">➕ إضافة سؤال جديد</h4>
-            <div class="grid-3">
-              <div>
-                <label>المادة</label>
-                <select id="q-subject">
-                  <option value="science">العلوم</option>
-                  <option value="math">الرياضيات</option>
-                </select>
-              </div>
-              <div>
-                <label>المستوى</label>
-                <select id="q-level">
-                  <option value="1">المستوى الأول</option>
-                  <option value="2">المستوى الثاني</option>
-                  <option value="3">المستوى الثالث</option>
-                </select>
-              </div>
-              <div>
-                <label>الإجابة الصحيحة</label>
-                <select id="q-answer">
-                  <option value="A">A (الخيار الأول)</option>
-                  <option value="B">B (الخيار الثاني)</option>
-                  <option value="C">C (الخيار الثالث)</option>
-                  <option value="D">D (الخيار الرابع)</option>
-                </select>
-              </div>
-            </div>
-            <label style="margin-top:10px;">نص السؤال</label>
-            <textarea id="q-text" rows="2" placeholder="اكتبي السؤال هنا..."></textarea>
-            <div class="grid-2" style="margin-top:10px;">
-              <div><label>الخيار A</label><input id="q-optA" /></div>
-              <div><label>الخيار B</label><input id="q-optB" /></div>
-              <div><label>الخيار C</label><input id="q-optC" /></div>
-              <div><label>الخيار D</label><input id="q-optD" /></div>
-            </div>
-            <label style="margin-top:10px;">رفع صورة للسؤال من الجهاز (اختياري)</label>
-            <input type="file" id="q-image-file" accept="image/*" />
-            <label style="margin-top:10px;">أو رابط صورة مباشر للسؤال (اختياري)</label>
-            <input id="q-image" placeholder="https://..." />
-            <button class="btn btn-primary" style="margin-top:12px;" onclick="addQuestion()">💾 حفظ السؤال</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>المادة</th><th>المستوى</th><th>السؤال</th><th>الصحيح</th><th>إجراء</th></tr>
-              </thead>
-              <tbody id="admin-questions-body"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- تبويب النتائج وتصدير Excel -->
-        <div id="admin-tab-results" class="hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <h4 style="margin:0;">ملخص درجات الطلاب في جميع المستويات</h4>
-            <button class="btn btn-success" onclick="exportExcel()">📥 تصدير Excel (.xlsx)</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>اسم الطالب</th>
-                  <th>الصف</th>
-                  <th>علوم م1</th>
-                  <th>علوم م2</th>
-                  <th>علوم م3</th>
-                  <th>رياضيات م1</th>
-                  <th>رياضيات م2</th>
-                  <th>رياضيات م3</th>
-                  <th>الدرجة الكاملة</th>
-                </tr>
-              </thead>
-              <tbody id="admin-summary-body"></tbody>
-            </table>
-          </div>
-
-          <h4 style="margin:24px 0 10px;">🗑️ سجل جميع المحاولات (مع إمكانية الحذف)</h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الوقت</th>
-                  <th>اسم الطالب</th>
-                  <th>الصف</th>
-                  <th>المادة</th>
-                  <th>المستوى</th>
-                  <th>الدرجة</th>
-                  <th>النسبة</th>
-                  <th>إجراء</th>
-                </tr>
-              </thead>
-              <tbody id="admin-attempts-body"></tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  </main>
-
-  <!-- التذييل -->
-  <footer>
-    إعداد: <strong>أ. خديجة الشغل</strong> &nbsp;•&nbsp;
-    المديرة المساعدة: <strong>أ. زينب حمزة</strong> &nbsp;•&nbsp;
-    مديرة المدرسة: <strong>أ. بدرية الرويعي</strong>
-    <div style="font-size:12px; opacity:0.8; margin-top:4px;">مدرسة عالي الابتدائية للبنين • رحلة التميز الدولي TIMSS</div>
-  </footer>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    // تأكدي أن هذا الرابط مطابق لرابط النشر الفعّال (Web app URL) في Google Apps Script
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwiFADy8aOg1tdaIeL7X6Ug6bcZDCEmLnjgWBQLqRpyNiYs34g824RZmXdAJ3h5wTuH/exec';
-
-    let db = { students: [], questions: [], results: [] };
-    let adminPassword = '';
-    let currentStudent = null;
-    let currentSubject = null;
-    let currentLevel = 1;
-    let quizQuestions = [];
-    let userAnswers = {};
-    let qIndex = 0;
-
-    function showToast(msg, isError = false) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.background = isError ? '#dc2626' : '#0f172a';
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 3000);
-    }
-
-    async function loadAllData() {
-      try {
-        document.getElementById('loading').classList.remove('hidden');
-        const res = await fetch(API_URL + '?t=' + Date.now());
-        const data = await res.json();
-        if (data.status === 'ok') {
-          db.students = data.students || [];
-          db.questions = data.questions || [];
-          db.results = data.results || [];
-          populateClasses();
-          renderLeaderboard();
-          if (adminPassword) {
-            renderAdminStudents();
-            renderAdminQuestions();
-            renderAdminSummary();
-            renderAdminAttempts();
-          }
-        } else {
-          showToast('خطأ في قراءة البيانات: ' + data.message, true);
-        }
-      } catch (err) {
-        showToast('تعذر الاتصال بـ Google Sheets، تأكدي من الرابط والصلاحيات.', true);
-      } finally {
-        document.getElementById('loading').classList.add('hidden');
-        if (document.getElementById('view-student').classList.contains('hidden') &&
-            document.getElementById('view-leaderboard').classList.contains('hidden') &&
-            document.getElementById('view-admin').classList.contains('hidden')) {
-          showView('student');
-        }
-      }
-    }
-
-    async function postAPI(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
-    }
-
-    function showView(view) {
-      ['student', 'leaderboard', 'admin'].forEach(v => {
-        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
-        document.getElementById('nav-' + v).classList.toggle('active', v === view);
-      });
-      if (view === 'leaderboard') renderLeaderboard();
-    }
-
-    // ---------- تسجيل دخول الطالب (بنفس ترتيب Google Sheets) ----------
-    function populateClasses() {
-      const sel = document.getElementById('select-class');
-      const prev = sel.value;
-      const classes = [...new Set(
-        db.students
-          .map(s => String(s.class || '').trim())
-          .filter(Boolean)
-      )];
-      sel.innerHTML = '<option value="">-- اختر الفرقة --</option>' +
-        classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      if (classes.includes(prev)) sel.value = prev;
-      onClassChange();
-    }
-
-    function onClassChange() {
-      const cls = String(document.getElementById('select-class').value || '').trim();
-      const nameSel = document.getElementById('select-name');
-      if (!cls) {
-        nameSel.disabled = true;
-        nameSel.innerHTML = '<option value="">-- اختر الفرقة أولاً --</option>';
-        return;
-      }
-      const names = db.students
-        .filter(s => String(s.class || '').trim() === cls)
-        .map(s => String(s.name || '').trim())
-        .filter(Boolean);
-      nameSel.disabled = false;
-      nameSel.innerHTML = '<option value="">-- اختر اسمك --</option>' +
-        names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
-    }
-
-    function enterJourney() {
-      const cls = document.getElementById('select-class').value;
-      const name = document.getElementById('select-name').value;
-      if (!cls || !name) return showToast('يرجى اختيار الفرقة والاسم أولاً', true);
-      currentStudent = { class: cls, name };
-      document.getElementById('current-student-chip').textContent = `👤 ${name} • ${cls}`;
-      showStudentStep('subjects');
-    }
-
-    function logoutStudent() {
-      currentStudent = null;
-      showStudentStep('login');
-    }
-
-    function showStudentStep(step) {
-      ['login', 'subjects', 'levels', 'quiz', 'result'].forEach(s => {
-        document.getElementById('step-' + s).classList.toggle('hidden', s !== step);
-      });
-    }
-
-    // ---------- المواد والمستويات (شرط 80%) ----------
-    function getBestResult(name, cls, subject, level) {
-      const matches = db.results.filter(r =>
-        r.name === name && r.class === cls && r.subject === subject && Number(r.level) === Number(level)
-      );
-      if (!matches.length) return null;
-      return matches.reduce((best, cur) => (cur.percent > best.percent ? cur : best), matches[0]);
-    }
-
-    function openSubject(subject) {
